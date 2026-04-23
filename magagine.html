@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>나만의 매거진</title>
+
+<style>
+:root {
+    --bg-color: #f4f4f0;
+    --text-color: #222;
+    --point-color: #e11d48;
+    --border-color: #333;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Pretendard', 'Georgia', serif;
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    padding: 20px;
+}
+
+/* TODO 1 */
+.magazine-layout {
+    max-width: 1200px;
+    margin: 0 auto;
+    border: 4px solid var(--border-color);
+    padding: 20px;
+
+    display: grid;
+    grid-template-columns: 1fr 2fr 1fr;
+    gap: 20px;
+}
+
+/* TODO 2 */
+header {
+    grid-column: 1 / -1;
+    text-align: center;
+    border-bottom: 4px solid var(--border-color);
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+}
+
+header h1 { font-size: 3rem; font-weight: 900; }
+
+aside { padding: 10px; }
+
+main {
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    padding: 0 20px;
+}
+
+/* TODO 3 */
+.article-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+}
+
+/* TODO 4 */
+.magic-card {
+    border-bottom: 1px solid #ccc;
+    padding-bottom: 15px;
+    overflow: hidden;
+    transition: all 0.3s ease;
+}
+
+.magic-card:hover {
+    transform: translateY(-5px);
+}
+
+.magic-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+/* TODO 5 */
+.ticker-wrap {
+    width: 100%;
+    overflow: hidden;
+    background: var(--border-color);
+    color: #fff;
+    padding: 10px 0;
+    margin-bottom: 20px;
+    grid-column: 1 / -1;
+}
+
+.ticker-move {
+    display: inline-block;
+    white-space: nowrap;
+    animation: slide-left 10s linear infinite;
+}
+
+@keyframes slide-left {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* TODO 6 */
+@keyframes float-badge {
+    0% { transform: translateY(0); opacity: 1; }
+    50% { transform: translateY(-5px); opacity: 0.6; }
+    100% { transform: translateY(0); opacity: 1; }
+}
+
+.badge-new {
+    display: inline-block;
+    background: var(--point-color);
+    color: white;
+    padding: 2px 8px;
+    font-size: 0.8rem;
+    border-radius: 12px;
+    margin-bottom: 10px;
+    animation: float-badge 1.5s ease-in-out infinite;
+}
+
+
+@media (max-width: 800px) {
+    .magazine-layout { grid-template-columns: 1fr; }
+    header { grid-column: 1; }
+    main { border: none; padding: 0; margin: 20px 0; }
+    .article-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="magazine-layout">
+
+<header>
+    <h1>나의 최미 매거진</h1>
+    <p>Vol.1 | 2026 | 내가 좋아하는 것들</p>
+</header>
+
+<div class="ticker-wrap">
+    <div class="ticker-move">
+        🔥 정현선의 취미 모음집 🔥
+    </div>
+</div>
+
+<aside>
+    <h2 style="border-bottom:2px solid var(--point-color); margin-bottom:15px;">Profile</h2>
+    <div style="background:#fff; padding:15px; border:1px solid #ddd;">
+        <h4>소개</h4>
+        <p style="font-size:0.9rem; color:#666;">
+            제 취미들을 한 곳에 모아봤습니다
+        </p>
+    </div>
+</aside>
+
+<main>
+    <div class="article-grid">
+
+        <article class="magic-card">
+            <span class="badge-new">NEW</span>
+            <img src="https://m.vintageplus.co.kr/web/main/store2.jpg">
+            <h3>옷 구경하러 다니기</h3>
+            <p>요즘 날씨가 더워져서 여름옷을 구하러 옷 구경을 다닙니다</p>
+        </article>
+
+        <article class="magic-card">
+            <span class="badge-new" style="background:#3b82f6;">HOT</span>
+            <img src="https://i.namu.wiki/i/4YeOS2Bcf-QUrmW-Kv55U5g9gBcqnsxO9tNpxCMepQYNhWDR6Qm2qgqhWoMQEEWOW7ewNmsRMIgutYq0vRG0fg.webp">
+            <h3>집에서 넷플릭스 보기</h3>
+            <p>집돌이인 저는 평소에 집에서 넷플릭스를보면서 시간을 보냅니다 </p>
+        </article>
+
+    </div>
+</main>
+
+<aside>
+   <div style="height:250px;">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXLdw-G84QdlSCAe4tzXYrLGIAJpft3tuS9w&s"
+         style="width:100%; height:100%; object-fit:cover;">
+</div>
+    </div>
+</aside>
+
+</div>
+
+</body>
+</html>
